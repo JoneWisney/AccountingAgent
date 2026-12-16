@@ -1,0 +1,7 @@
+# Versões observadas na saída de instalação da homologação (Colab, Python 3.13.18).
+# Relação de dependências diretas; não é um lockfile completo.
+langchain-core==1.9.5
+langchain-openai==1.8.10
+openai==2.54.0
+pydantic==2.14.4
+jedi==0.20.2

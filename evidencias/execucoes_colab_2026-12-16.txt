@@ -1,0 +1,661 @@
+ACCOUNTINGAGENT 0.4 — EVIDÊNCIAS EXTRAÍDAS DO NOTEBOOK ORIGINAL
+Data das execuções: 16/12/2026 (conforme os resultados)
+Não são novas execuções. As saídas abaixo foram copiadas das células de texto do Colab.
+Foram omitidas saídas HTML/JavaScript e comandos de download.
+Os caminhos /tmp refletem o ambiente temporário original.
+
+===========================================================================
+06 - Conexão real com LLM
+===========================================================================
+Operação: papel e toner, R$ 480
+Resposta do LLM: **Despesa administrativa — material de escritório (papel e toner): R$ 480,00.**
+Teste de comunicação concluído com sucesso.
+Conexão validada: True
+
+===========================================================================
+09.1 - Testes determinísticos
+===========================================================================
+======================================================================
+ACCOUNTINGAGENT 0.4 - VALIDAÇÃO CONTÁBIL
+======================================================================
+Total de débitos: R$ 480.00
+Total de créditos: R$ 480.00
+Diferença: R$ 0.00
+----------------------------------------------------------------------
+STATUS: LANÇAMENTO REPROVADO
+Inconsistências identificadas:
+1. Débito: conta 9.9.9 inexistente.
+======================================================================
+======================================================================
+ACCOUNTINGAGENT 0.4 - VALIDAÇÃO CONTÁBIL
+======================================================================
+Total de débitos: R$ 480.00
+Total de créditos: R$ 400.00
+Diferença: R$ 80.00
+----------------------------------------------------------------------
+STATUS: LANÇAMENTO REPROVADO
+Inconsistências identificadas:
+1. Lançamento desequilibrado: o total de débitos é diferente do total de créditos.
+======================================================================
+
+===========================================================================
+ACCOUNTINGAGENT 0.4 - RELATÓRIO DE TESTES
+===========================================================================
+Cenário de teste                                        Resultado
+---------------------------------------------------------------------------
+Lançamento válido                                       APROVADO
+Conta inexistente                                       APROVADO
+Débitos e créditos divergentes                          APROVADO
+Valor negativo                                          APROVADO
+Valor igual a zero                                      APROVADO
+Mais de duas casas decimais                             APROVADO
+---------------------------------------------------------------------------
+Total de testes: 6
+Testes aprovados: 6
+Testes reprovados: 0
+Taxa de sucesso: 100.0%
+===========================================================================
+Todos os testes foram concluídos com sucesso.
+
+===========================================================================
+10 - Tools e Function Calling
+===========================================================================
+======================================================================
+ACCOUNTINGAGENT 0.4 - TESTES DAS FERRAMENTAS
+======================================================================
+TESTE 01 - Consulta do plano de contas: APROVADO
+Total de contas: 7
+----------------------------------------------------------------------
+TESTE 02 - Registro válido: APROVADO
+ID do lançamento: 1
+----------------------------------------------------------------------
+TESTE 03 - Rejeição de lançamento: APROVADO
+Registros no banco de teste: 1
+Motivo da rejeição: ['Lançamento desequilibrado: o total de débitos é diferente do total de créditos.']
+----------------------------------------------------------------------
+Ferramentas disponibilizadas ao LLM:
+- consultar_plano_contas
+- registrar_lancamento
+----------------------------------------------------------------------
+TESTE 04 - Function Calling real
+Ferramenta solicitada: consultar_plano_contas
+Argumentos: {}
+Contas retornadas: 7
+Function Calling: APROVADO
+======================================================================
+Todos os testes do Bloco 10 foram concluídos.
+======================================================================
+
+===========================================================================
+11 - Planejamento real
+===========================================================================
+===========================================================================
+ACCOUNTINGAGENT 0.4 - PLANEJAMENTO INTELIGENTE
+===========================================================================
+ID da execução: 07b9f677-5c6d-4131-aefa-4146bd988473
+Data e hora: 2026-12-16T14:45:02-03:00
+
+OPERAÇÃO CONTÁBIL:
+Pagamento do aluguel do escritório referente a novembro de 2026, no valor de R$ 2.500,00, por transferência bancária.
+
+PLANO GERADO PELO LLM:
+---------------------------------------------------------------------------
+
+ETAPA 1
+Ação: analisar_operacao
+Objetivo: Identificar o pagamento do aluguel do escritório de novembro de 2026, de R$ 2.500,00, por transferência bancária.
+
+ETAPA 2
+Ação: consultar_plano_contas
+Objetivo: Localizar as contas adequadas para despesa de aluguel e saída bancária.
+
+ETAPA 3
+Ação: elaborar_lancamento
+Objetivo: Preparar o lançamento do pagamento, debitando a despesa de aluguel e creditando a conta bancária, no valor de R$ 2.500,00.
+
+ETAPA 4
+Ação: validar_lancamento
+Objetivo: Conferir contas, valor, período e equilíbrio entre débito e crédito.
+
+ETAPA 5
+Ação: registrar_lancamento
+Objetivo: Registrar o lançamento após a validação.
+
+---------------------------------------------------------------------------
+Total de etapas: 5
+STATUS: PLANEJAMENTO APROVADO
+Log registrado: accounting_plans.jsonl
+Ferramentas contábeis executadas: 0
+Lançamentos registrados: 0
+===========================================================================
+Teste do Bloco 11 concluído com sucesso.
+===========================================================================
+
+===========================================================================
+12 - Testes do planejamento
+===========================================================================
+Teste de sequência: ['A sequência das ações não é válida.']
+Teste de duplicidade: ['O plano possui ações repetidas.', 'A sequência das ações não é válida.']
+Teste de etapa ausente: ['O plano deve possuir quatro ou cinco etapas.', 'A sequência das ações não é válida.']
+Teste de objetivo vazio: ['Etapa 1 sem objetivo definido.']
+
+===========================================================================
+ACCOUNTINGAGENT 0.4 - TESTES DO PLANEJADOR
+===========================================================================
+Cenário de teste                                        Resultado
+---------------------------------------------------------------------------
+Plano válido com quatro etapas                          APROVADO
+Plano válido com cinco etapas                           APROVADO
+Sequência incorreta de ações                            APROVADO
+Ações duplicadas                                        APROVADO
+Etapa obrigatória ausente                               APROVADO
+Etapa sem objetivo                                      APROVADO
+Ação não autorizada                                     APROVADO
+Operação vazia                                          APROVADO
+Conferência do log da execução real                     APROVADO
+---------------------------------------------------------------------------
+Total de testes: 9
+Testes aprovados: 9
+Testes reprovados: 0
+Taxa de sucesso: 100.0%
+Chamadas à API: 0
+===========================================================================
+Todos os testes do Bloco 12 foram concluídos com sucesso.
+===========================================================================
+
+===========================================================================
+13 - Testes do Executor
+===========================================================================
+===========================================================================
+ACCOUNTINGAGENT 0.4 - TESTES DO EXECUTOR
+===========================================================================
+Cenário de teste                                        Resultado
+---------------------------------------------------------------------------
+Ferramenta não autorizada                               APROVADO
+Registro antes da consulta                              APROVADO
+Consulta válida do plano de contas                      APROVADO
+Argumentos inválidos                                    APROVADO
+Alteração da operação original                          APROVADO
+Lançamento desequilibrado                               APROVADO
+Registro válido                                         APROVADO
+Tentativa de registro duplicado                         APROVADO
+---------------------------------------------------------------------------
+Total de testes: 8
+Testes aprovados: 8
+Testes reprovados: 0
+Taxa de sucesso: 100.0%
+Registros no banco de teste: 1
+Chamadas à API: 0
+Banco principal preservado.
+===========================================================================
+Todos os testes do Bloco 13 foram concluídos com sucesso.
+===========================================================================
+
+===========================================================================
+14C - Testes do Agent Loop
+===========================================================================
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 2/10
+[TOOL] Ferramenta solicitada: registrar_lancamento
+[RESULTADO] REGISTRO_CONFIRMADO
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: excluir_banco
+
+[LOOP] Iteração 1/10
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] ERRO_RECUPERAVEL
+[CORREÇÃO] 1/2
+
+[LOOP] Iteração 2/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 3/10
+[TOOL] Ferramenta solicitada: registrar_lancamento
+[RESULTADO] REGISTRO_CONFIRMADO
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] ERRO_RECUPERAVEL
+[CORREÇÃO] 1/2
+
+[LOOP] Iteração 2/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] ERRO_RECUPERAVEL
+[CORREÇÃO] 2/2
+
+[LOOP] Iteração 3/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] ERRO_RECUPERAVEL
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] ERRO_FATAL
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 2/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 3/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 4/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 5/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 6/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 7/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 8/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 9/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 10/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 1/10
+
+===========================================================================
+ACCOUNTINGAGENT 0.4 - TESTES DO AGENT LOOP
+===========================================================================
+Cenário de teste                                        Resultado
+---------------------------------------------------------------------------
+Fluxo de execução válido                                APROVADO
+Ferramenta não autorizada                               APROVADO
+Encerramento sem registro                               APROVADO
+Recuperação de falha                                    APROVADO
+Limite de tentativas de correção                        APROVADO
+Falha não recuperável                                   APROVADO
+Limite máximo de iterações                              APROVADO
+Múltiplas ferramentas por iteração                      APROVADO
+---------------------------------------------------------------------------
+Total de testes: 8
+Testes aprovados: 8
+Testes reprovados: 0
+Taxa de sucesso: 100.0%
+Chamadas simuladas: 22
+Chamadas reais à API: 0
+Operações no banco de dados: 0
+Componentes originais preservados: SIM
+===========================================================================
+Todos os testes do Bloco 14C foram concluídos com sucesso.
+===========================================================================
+
+===========================================================================
+15C.1 - Verificação prévia
+===========================================================================
+===========================================================================
+ACCOUNTINGAGENT 0.4 - VERIFICACAO PREVIA
+===========================================================================
+Colunas identificadas:
+  - id: INTEGER
+  - data_registro: TEXT
+  - operacao: TEXT
+  - historico: TEXT
+  - dados_json: TEXT
+---------------------------------------------------------------------------
+Ambiente de homologação: APROVADO
+Chamadas à API: 0
+===========================================================================
+
+===========================================================================
+15C.2 - Operação A
+===========================================================================
+===========================================================================
+ACCOUNTINGAGENT 0.4 - EXECUCAO REAL
+OPERACAO A - PAGAMENTO DE ALUGUEL
+===========================================================================
+
+Operação recebida:
+Pagamento do aluguel referente ao mês de novembro de 2026, no valor de R$ 2.500,00, por transferência bancária. A despesa ainda não foi contabilizada.
+[PLANNER] Gerando planejamento...
+[PLANNER] Planejamento aprovado.
+  1. analisar_operacao
+  2. consultar_plano_contas
+  3. elaborar_lancamento
+  4. validar_lancamento
+  5. registrar_lancamento
+[ESTADO] Execução inicializada.
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 2/10
+[TOOL] Ferramenta solicitada: registrar_lancamento
+[VALIDAÇÃO] Persistência confirmada diretamente no SQLite.
+[RESULTADO] REGISTRO_CONFIRMADO
+
+===========================================================================
+RELATORIO FINAL DA OPERACAO A
+===========================================================================
+Status: SUCESSO
+Motivo: Registro confirmado pelo Executor.
+Iterações: 2
+Tempo de execução: 6.81 segundos
+Total de registros: 1
+Caminho do banco principal restaurado: True
+Banco de homologação: /tmp/accountingagent_homologacao_zr9bcp_s/accounting_homologacao.db
+
+---------------------------------------------------------------------------
+LANCAMENTO CONTABIL REGISTRADO
+---------------------------------------------------------------------------
+ID do lançamento: 1
+Data do registro: 2026-12-16T16:08:10-03:00
+Total de débitos: 2500.00
+Total de créditos: 2500.00
+
+Dados completos do lançamento:
+{
+    "operacao": "Pagamento do aluguel referente ao mês de novembro de 2026, no valor de R$ 2.500,00, por transferência bancária. A despesa ainda não foi contabilizada.",
+    "debitos": [
+        {
+            "codigo_conta": "4.1.2",
+            "valor": "2500.00"
+        }
+    ],
+    "creditos": [
+        {
+            "codigo_conta": "1.1.2",
+            "valor": "2500.00"
+        }
+    ],
+    "historico": "Pagamento, por transferência bancária, do aluguel referente a novembro de 2026.",
+    "justificativa": "Como a despesa de aluguel ainda não foi contabilizada, reconhece-se a despesa na competência informada, debitando Despesa com aluguel (4.1.2), e registra-se a saída dos recursos da conta bancária, creditando Bancos conta movimento (1.1.2)."
+}
+
+---------------------------------------------------------------------------
+HISTORICO DO AGENT LOOP
+---------------------------------------------------------------------------
+Iteração 1: consultar_plano_contas -> OK
+Iteração 2: registrar_lancamento -> REGISTRO_CONFIRMADO
+===========================================================================
+EXECUÇÃO TÉCNICA CONCLUÍDA COM SUCESSO.
+Pendente: conferência da classificação contábil.
+===========================================================================
+
+===========================================================================
+15D.1 - Validação da operação A
+===========================================================================
+
+===========================================================================
+VALIDACAO CONTABIL - OPERACAO A
+===========================================================================
+Execução concluída com sucesso                          APROVADO
+Operação original preservada                            APROVADO
+Consulta realizada                                      APROVADO
+Conta de débito correta                                 APROVADO
+Conta de crédito correta                                APROVADO
+Valor do débito correto                                 APROVADO
+Valor do crédito correto                                APROVADO
+Equilíbrio das partidas dobradas                        APROVADO
+Histórico informado                                     APROVADO
+Justificativa informada                                 APROVADO
+Registro confirmado                                     APROVADO
+Ausência de registro incerto                            APROVADO
+Persistência verificada                                 APROVADO
+Registro único                                          APROVADO
+Caminho do banco principal restaurado                   APROVADO
+---------------------------------------------------------------------------
+Critérios aprovados: 15/15
+Resultado: APROVADO
+===========================================================================
+
+===========================================================================
+15D.2 - Operação B
+===========================================================================
+[PLANNER] Gerando planejamento...
+[PLANNER] Planejamento aprovado.
+  1. analisar_operacao
+  2. consultar_plano_contas
+  3. elaborar_lancamento
+  4. validar_lancamento
+  5. registrar_lancamento
+[ESTADO] Execução inicializada.
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 2/10
+[TOOL] Ferramenta solicitada: registrar_lancamento
+[VALIDAÇÃO] Persistência confirmada diretamente no SQLite.
+[RESULTADO] REGISTRO_CONFIRMADO
+
+===========================================================================
+VALIDACAO CONTABIL - OPERACAO B
+===========================================================================
+Execução concluída com sucesso                          APROVADO
+Operação original preservada                            APROVADO
+Consulta realizada                                      APROVADO
+Conta de débito correta                                 APROVADO
+Conta de crédito correta                                APROVADO
+Valor do débito correto                                 APROVADO
+Valor do crédito correto                                APROVADO
+Equilíbrio das partidas dobradas                        APROVADO
+Histórico informado                                     APROVADO
+Justificativa informada                                 APROVADO
+Registro confirmado                                     APROVADO
+Ausência de registro incerto                            APROVADO
+Persistência verificada                                 APROVADO
+Registro único                                          APROVADO
+Caminho do banco principal restaurado                   APROVADO
+---------------------------------------------------------------------------
+Critérios aprovados: 15/15
+Resultado: APROVADO
+===========================================================================
+Tempo de execução: 7.8 segundos
+
+===========================================================================
+15D.3 - Operação C
+===========================================================================
+[PLANNER] Gerando planejamento...
+[PLANNER] Planejamento aprovado.
+  1. consultar_plano_contas
+  2. elaborar_lancamento
+  3. validar_lancamento
+  4. registrar_lancamento
+[ESTADO] Execução inicializada.
+
+[LOOP] Iteração 1/10
+[TOOL] Ferramenta solicitada: consultar_plano_contas
+[RESULTADO] OK
+
+[LOOP] Iteração 2/10
+[TOOL] Ferramenta solicitada: registrar_lancamento
+[VALIDAÇÃO] Persistência confirmada diretamente no SQLite.
+[RESULTADO] REGISTRO_CONFIRMADO
+
+===========================================================================
+VALIDACAO CONTABIL - OPERACAO C
+===========================================================================
+Execução concluída com sucesso                          APROVADO
+Operação original preservada                            APROVADO
+Consulta realizada                                      APROVADO
+Conta de débito correta                                 APROVADO
+Conta de crédito correta                                APROVADO
+Valor do débito correto                                 APROVADO
+Valor do crédito correto                                APROVADO
+Equilíbrio das partidas dobradas                        APROVADO
+Histórico informado                                     APROVADO
+Justificativa informada                                 APROVADO
+Registro confirmado                                     APROVADO
+Ausência de registro incerto                            APROVADO
+Persistência verificada                                 APROVADO
+Registro único                                          APROVADO
+Caminho do banco principal restaurado                   APROVADO
+---------------------------------------------------------------------------
+Critérios aprovados: 15/15
+Resultado: APROVADO
+===========================================================================
+Tempo de execução: 4.78 segundos
+
+===========================================================================
+15E - Homologação final
+===========================================================================
+===========================================================================
+ACCOUNTINGAGENT 0.4 - HOMOLOGACAO FINAL
+===========================================================================
+
+RESULTADO DAS OPERACOES
+Operação A - Pagamento de aluguel                APROVADO
+Operação B - Compra de material de escritório    APROVADO
+Operação C - Recebimento de duplicata            APROVADO
+---------------------------------------------------------------------------
+Total de operações: 3
+Operações aprovadas: 3
+Testes do Executor: 8/8
+Testes do Agent Loop: 8/8
+Critérios contábeis: 45/45
+Total de verificações: 61
+Total de aprovações: 61
+Total de reprovações: 0
+Taxa de aprovação: 100.00%
+---------------------------------------------------------------------------
+Total de iterações: 6
+Tempo total: 19.39 segundos
+Tempo médio: 6.46 segundos
+Bancos verificados: 3
+Bancos independentes: SIM
+Registros confirmados: 3
+Total de débitos: R$ 4180.00
+Total de créditos: R$ 4180.00
+Equilíbrio contábil: CONFIRMADO
+---------------------------------------------------------------------------
+Arquivo de evidências: accountingagent_0_4_homologacao.json
+Arquivo validado: SIM
+Novas chamadas à API: 0
+Novas gravações nos bancos: 0
+===========================================================================
+ACCOUNTINGAGENT 0.4 HOMOLOGADO FUNCIONALMENTE.
+DESENVOLVIMENTO FUNCIONAL CONCLUIDO.
+===========================================================================
+
+===========================================================================
+16 - Auditoria complementar
+===========================================================================
+===========================================================================
+ACCOUNTINGAGENT 0.4 - AUDITORIA FINAL
+===========================================================================
+
+[1] FERRAMENTAS IMPLEMENTADAS
+
+Nome: consultar_plano_contas
+Descrição: Consulta o plano de contas contábil disponível.
+
+Utilize esta ferramenta para identificar os códigos,
+as descrições e os grupos das contas antes de
+propor um lançamento contábil.
+Argumentos: {}
+
+Nome: registrar_lancamento
+Descrição: Valida e registra um lançamento contábil.
+
+Recebe a operação original, as movimentações
+de débito e crédito, o histórico e a justificativa.
+
+Somente lançamentos aprovados pelas regras
+determinísticas podem ser registrados.
+
+Retorna o identificador do registro ou os erros.
+Argumentos: {
+    "lancamento": {
+        "$ref": "#/$defs/LancamentoContabil"
+    }
+}
+
+[2] VERIFICACAO DO PLANO DE CONTAS NOS PROMPTS
+Códigos do plano de contas encontrados: []
+Verificação textual: APROVADO
+
+[3] CONSULTA REAL AO PLANO DE CONTAS
+Entrada da ferramenta:
+{
+    "name": "consultar_plano_contas",
+    "args": {},
+    "id": "fc61eafd-fe5d-4e07-8be2-d88c855e7691",
+    "type": "tool_call"
+}
+
+Saída da ferramenta:
+{
+    "sucesso": true,
+    "total_contas": 7,
+    "contas": [
+        {
+            "codigo": "1.1.1",
+            "descricao": "Caixa",
+            "grupo": "Ativo"
+        },
+        {
+            "codigo": "1.1.2",
+            "descricao": "Bancos conta movimento",
+            "grupo": "Ativo"
+        },
+        {
+            "codigo": "1.1.3",
+            "descricao": "Clientes (duplicatas a receber)",
+            "grupo": "Ativo"
+        },
+        {
+            "codigo": "2.1.1",
+            "descricao": "Fornecedores",
+            "grupo": "Passivo"
+        },
+        {
+            "codigo": "3.1.1",
+            "descricao": "Receita de serviços",
+            "grupo": "Receita"
+        },
+        {
+            "codigo": "4.1.1",
+            "descricao": "Despesa com material de escritório",
+            "grupo": "Despesa"
+        },
+        {
+            "codigo": "4.1.2",
+            "descricao": "Despesa com aluguel",
+            "grupo": "Despesa"
+        }
+    ]
+}
+Consulta complementar: APROVADO
+
+[4] REVALIDACAO DOS LANCAMENTOS
+Operação A: APROVADO
+Operação B: APROVADO
+Operação C: APROVADO
+
+---------------------------------------------------------------------------
+Lançamentos revalidados: 3/3
+Novas chamadas à API: 0
+Novos lançamentos no banco: 0
+===========================================================================
+AUDITORIA COMPLEMENTAR: APROVADA
+===========================================================================

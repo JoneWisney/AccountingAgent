@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AccountingAgent 0.4
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python/Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+# Dados gerados por execução
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+accounting_plans.jsonl
+evidencias_accountingagent/
+# Sistema operacional e ferramentas
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
